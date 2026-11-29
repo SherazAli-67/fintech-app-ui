@@ -23,7 +23,7 @@ class HomeScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(provider),
+            _buildHeader(context, provider),
             Expanded(
               child: Padding(
                 padding: .fromLTRB(NumberConstant.horizontalPadding, NumberConstant.bodyTopPadding, NumberConstant.horizontalPadding, 0),
@@ -45,7 +45,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(HomeProvider provider) {
+  Widget _buildHeader(BuildContext context, HomeProvider provider) {
     final profile = provider.userProfile;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -73,9 +73,12 @@ class HomeScreen extends StatelessWidget {
           ),
           DecoratedBox(
             decoration: BoxDecoration(border: Border(left: BorderSide(color: AppColors.borderColor, width: NumberConstant.borderWidth))),
-            child: Padding(
-              padding: .symmetric(horizontal: NumberConstant.headerIconHorizontalPadding, vertical: NumberConstant.headerVerticalPadding),
-              child: SvgPicture.asset(AssetRes.icCard,),
+            child: GestureDetector(
+              onTap: ()=> context.push(NamedRoutes.statistics.routeName),
+              child: Padding(
+                padding: .symmetric(horizontal: NumberConstant.headerIconHorizontalPadding, vertical: NumberConstant.headerVerticalPadding),
+                child: SvgPicture.asset(AssetRes.icCard,),
+              ),
             ),
           ),
           DecoratedBox(

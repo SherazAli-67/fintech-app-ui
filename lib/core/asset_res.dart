@@ -9,4 +9,10 @@ class AssetRes {
   static const icBack = '${_svgsPath}ic_back.svg';
   static const icMore = '${_svgsPath}ic_more.svg';
   static const icChevronDown = '${_svgsPath}ic_chevron_down.svg';
+  static const icCalendar = '${_svgsPath}ic_calendar.svg';
+  static const icSupermarket = '${_svgsPath}ic_supermarket.svg';
+  static const icRestaurant = '${_svgsPath}ic_restaurant.svg';
+  static const icTaxi = '${_svgsPath}ic_taxi.svg';
+  static const icClothes = '${_svgsPath}ic_clothes.svg';
+  static const icOther = '${_svgsPath}ic_other.svg';
 }

@@ -25,4 +25,16 @@ class NumberConstant {
   static const contactAvatarPadding = 7.0;
   static const keypadFlex = 3;
   static const amountFlex = 2;
+  static const filterChipGap = 6.0;
+  static const filterChipRadius = 3.0;
+  static const filterChipPaddingH = 12.0;
+  static const filterChipPaddingV = 9.0;
+  static const filterChipIconGap = 7.0;
+  static const chartRingPadding = 6.0;
+  static const chartInnerPadding = 40.0;
+  static const categoryIconPadding = 11.0;
+  static const categoryIconRadius = 4.0;
+  static const categoryRowGap = 13.0;
+  static const categoryContentGap = 11.0;
+  static const calendarDotSize = 4.0;
 }

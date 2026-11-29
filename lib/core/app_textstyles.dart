@@ -30,4 +30,6 @@ class AppTextStyles {
   static const keypadDigit = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 31, height: 1.0, color: AppColors.textPrimary);
   static const keypadDelete = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 22, height: 1.0, color: AppColors.textPrimary);
   static const primaryButton = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 13, height: 1.5, color: AppColors.whiteColor);
+  static const filterChip = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 11, height: 1.5, color: AppColors.textPrimary);
+  static const statisticsTotal = TextStyle(fontFamily: _fontFamily, fontWeight: .w500, fontSize: 24, height: 1.5, letterSpacing: -1.06, color: AppColors.textPrimary);
 }

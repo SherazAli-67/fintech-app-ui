@@ -1,6 +1,10 @@
+import 'package:fintech_app_ui/constants/string_const.dart';
 import 'package:fintech_app_ui/core/app_colors.dart';
+import 'package:fintech_app_ui/core/asset_res.dart';
+import 'package:fintech_app_ui/core/models/category_spend_model.dart';
 import 'package:fintech_app_ui/core/models/contact_model.dart';
 import 'package:fintech_app_ui/core/models/debit_card_model.dart';
+import 'package:fintech_app_ui/core/models/statistics_filter_model.dart';
 import 'package:fintech_app_ui/core/models/transaction_model.dart';
 import 'package:fintech_app_ui/core/models/user_profile_model.dart';
 
@@ -20,6 +24,52 @@ class AppData {
     name: 'Debra Castillo',
     avatarColor: AppColors.contactAvatar,
   );
+
+  static const monthlyTotal = StringConst.monthlyTotal;
+
+  static const statisticsFilters = [
+    StatisticsFilterModel(label: StringConst.filterFebruary, isActive: true),
+    StatisticsFilterModel(label: StringConst.filterAllAccounts),
+    StatisticsFilterModel(label: StringConst.filterNoTranslation),
+  ];
+
+  static const categorySpends = [
+    CategorySpendModel(
+      name: 'Supermarkets',
+      transactionCount: '8 transactions',
+      amount: '\$556.97',
+      icon: AssetRes.icSupermarket,
+      backgroundColor: AppColors.categorySupermarket,
+    ),
+    CategorySpendModel(
+      name: 'Restaurants',
+      transactionCount: '3 transactions',
+      amount: '\$522.75',
+      icon: AssetRes.icRestaurant,
+      backgroundColor: AppColors.categoryRestaurant,
+    ),
+    CategorySpendModel(
+      name: 'Taxi',
+      transactionCount: '14 transactions',
+      amount: '\$164.59',
+      icon: AssetRes.icTaxi,
+      backgroundColor: AppColors.categoryTaxi,
+    ),
+    CategorySpendModel(
+      name: 'Clothes',
+      transactionCount: '2 transactions',
+      amount: '\$116.66',
+      icon: AssetRes.icClothes,
+      backgroundColor: AppColors.categoryClothes,
+    ),
+    CategorySpendModel(
+      name: 'Other',
+      transactionCount: '8 transactions',
+      amount: '\$132.75',
+      icon: AssetRes.icOther,
+      backgroundColor: AppColors.categoryOther,
+    ),
+  ];
 
   static const debitCards = [
     DebitCardModel(
