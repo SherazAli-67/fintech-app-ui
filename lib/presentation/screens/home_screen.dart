@@ -6,8 +6,10 @@ import 'package:fintech_app_ui/core/asset_res.dart';
 import 'package:fintech_app_ui/core/models/debit_card_model.dart';
 import 'package:fintech_app_ui/core/models/transaction_model.dart';
 import 'package:fintech_app_ui/presentation/providers/home_provider.dart';
+import 'package:fintech_app_ui/routing/routing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -29,7 +31,7 @@ class HomeScreen extends StatelessWidget {
                   spacing: NumberConstant.sectionSpacing,
                   crossAxisAlignment: .start,
                   children: [
-                    _buildBalanceSection(provider),
+                    _buildBalanceSection(context, provider),
                     _buildDebitCards(context, provider),
                     Text(StringConst.transactions, style: AppTextStyles.sectionTitle,),
                     Expanded(child: _buildTransactionsList(provider),),
@@ -105,7 +107,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBalanceSection(HomeProvider provider) {
+  Widget _buildBalanceSection(BuildContext context, HomeProvider provider) {
     return Row(
       crossAxisAlignment: .end,
       children: [
@@ -123,19 +125,22 @@ class HomeScreen extends StatelessWidget {
           spacing: NumberConstant.balanceActionsGap,
           children: [
             _buildActionButton(AssetRes.icAdd),
-            _buildActionButton(AssetRes.icTransfer),
+            _buildActionButton(AssetRes.icTransfer, onTap: ()=> context.push(NamedRoutes.sendMoney.routeName),),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildActionButton(String icon) {
-    return DecoratedBox(
-      decoration: BoxDecoration(color: AppColors.actionGrey, shape: .circle,),
-      child: Padding(
-        padding: .all(NumberConstant.actionButtonPadding),
-        child: SvgPicture.asset(icon,),
+  Widget _buildActionButton(String icon, {VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: AppColors.actionGrey, shape: .circle,),
+        child: Padding(
+          padding: .all(NumberConstant.actionButtonPadding),
+          child: SvgPicture.asset(icon,),
+        ),
       ),
     );
   }

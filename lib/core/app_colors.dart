@@ -12,6 +12,9 @@ class AppColors {
   static const cardYellow = Color(0xFFF5E2A7);
   static const borderColor = Color(0xFFE7E7E7);
   static const headerBorder = Color(0xFFEDEDED);
+  static const selectorBorder = Color(0xFFE8E8E8);
+  static const amountDecimal = Color(0xFFCFCFCF);
+  static const contactAvatar = Color(0xFFF4DFAA);
   static const incomeGreen = Color(0xFF1DBB37);
   static const starbucksGreen = Color(0xFF067655);
   static const redditOrange = Color(0xFFFF4500);

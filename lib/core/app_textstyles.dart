@@ -22,4 +22,12 @@ class AppTextStyles {
   static const merchantGlyph = TextStyle(fontFamily: _fontFamily, fontWeight: .w700, fontSize: 18, color: AppColors.whiteColor);
   static const merchantInitials = TextStyle(fontFamily: _fontFamily, fontWeight: .w700, fontSize: 10, color: AppColors.whiteColor);
   static const merchantLabel = TextStyle(fontFamily: _fontFamily, fontWeight: .w700, fontSize: 8, color: AppColors.whiteColor);
+  static const screenTitle = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 14, height: 1.5, color: AppColors.textPrimary);
+  static const sendAmount = TextStyle(fontFamily: _fontFamily, fontWeight: .w500, fontSize: 58, height: 1.0, letterSpacing: -3.5, color: AppColors.textPrimary);
+  static const sendAmountDecimal = TextStyle(fontFamily: _fontFamily, fontWeight: .w500, fontSize: 58, height: 1.0, letterSpacing: -3.5, color: AppColors.amountDecimal);
+  static const selectorLabel = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 13, height: 1.5, color: AppColors.textPrimary);
+  static const contactInitials = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 8, height: 1.5, color: AppColors.textPrimary);
+  static const keypadDigit = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 31, height: 1.0, color: AppColors.textPrimary);
+  static const keypadDelete = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 22, height: 1.0, color: AppColors.textPrimary);
+  static const primaryButton = TextStyle(fontFamily: _fontFamily, fontWeight: .w400, fontSize: 13, height: 1.5, color: AppColors.whiteColor);
 }

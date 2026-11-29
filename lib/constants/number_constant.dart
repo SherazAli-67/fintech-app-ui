@@ -17,4 +17,12 @@ class NumberConstant {
   static const avatarPadding = 8.0;
   static const badgePadding = 4.0;
   static const borderWidth = 1.0;
+  static const sendButtonRadius = 3.0;
+  static const sendButtonVerticalPadding = 16.0;
+  static const sendButtonHorizontalPadding = 12.0;
+  static const sendButtonBottomPadding = 16.0;
+  static const selectorHorizontalPadding = 13.0;
+  static const contactAvatarPadding = 7.0;
+  static const keypadFlex = 3;
+  static const amountFlex = 2;
 }

@@ -1,4 +1,5 @@
 import 'package:fintech_app_ui/core/app_colors.dart';
+import 'package:fintech_app_ui/core/models/contact_model.dart';
 import 'package:fintech_app_ui/core/models/debit_card_model.dart';
 import 'package:fintech_app_ui/core/models/transaction_model.dart';
 import 'package:fintech_app_ui/core/models/user_profile_model.dart';
@@ -10,6 +11,14 @@ class AppData {
     avatarColor: AppColors.avatarPink,
     unreadCount: 2,
     totalBalance: '\$1,224.00',
+  );
+
+  static const selectedCardNumber = '9250';
+
+  static const sendMoneyContact = ContactModel(
+    initials: 'DC',
+    name: 'Debra Castillo',
+    avatarColor: AppColors.contactAvatar,
   );
 
   static const debitCards = [

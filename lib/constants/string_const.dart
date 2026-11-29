@@ -5,4 +5,8 @@ class StringConst {
   static const transactions = 'Transactions';
   static const outgoingArrow = '↗';
   static const incomingArrow = '↙';
+  static const sendMoney = 'Send money';
+  static const keypadDelete = '⌫';
+  static const currencySymbol = '\$';
+  static const amountDecimalPlaceholder = '.00';
 }
