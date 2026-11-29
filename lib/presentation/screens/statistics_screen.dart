@@ -124,17 +124,8 @@ class StatisticsScreen extends StatelessWidget {
   Widget _buildTotalChart(String total) {
     return Center(
       child: AspectRatio(
-        aspectRatio: 1,
-        child: FractionallySizedBox(
-          widthFactor: 0.55,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              shape: .circle,
-              border: .all(color: AppColors.chartRing, width: NumberConstant.chartRingPadding),
-            ),
-            child: Center(child: Text(total, style: AppTextStyles.statisticsTotal,),),
-          ),
-        ),
+        aspectRatio: 1.4,
+        child:  Center(child: Text(total, style: AppTextStyles.statisticsTotal,),),
       ),
     );
   }

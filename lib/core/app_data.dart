@@ -135,5 +135,23 @@ class AppData {
       avatarColor: AppColors.uberBlack,
       avatarType: .label,
     ),
+    TransactionModel(
+      title: 'Starbucks',
+      date: '17 Feb',
+      amount: '-\$12.50',
+      isIncome: false,
+      avatarText: '✳',
+      avatarColor: AppColors.starbucksGreen,
+      avatarType: .glyph,
+    ),
+    TransactionModel(
+      title: 'Reddit',
+      date: '16 Feb',
+      amount: '-\$3.90',
+      isIncome: false,
+      avatarText: '●',
+      avatarColor: AppColors.redditOrange,
+      avatarType: .glyph,
+    ),
   ];
 }

@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
       title: StringConst.appTitle,
       theme: ThemeData(
         brightness: .light,
-        fontFamily: 'SpaceGrotesk',
+        fontFamily: StringConst.appFontFamily,
       ),
       routerConfig: router,
       builder: (_, child)=> child!,

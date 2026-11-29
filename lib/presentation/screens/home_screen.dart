@@ -12,9 +12,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
+  @override
+  State<HomeScreen> createState()=> _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<HomeProvider>();
@@ -31,9 +36,9 @@ class HomeScreen extends StatelessWidget {
                   spacing: NumberConstant.sectionSpacing,
                   crossAxisAlignment: .start,
                   children: [
-                    _buildBalanceSection(context, provider),
-                    _buildDebitCards(context, provider),
-                    Text(StringConst.transactions, style: AppTextStyles.sectionTitle,),
+                    _AnimatedEntrance(delayMs: 40, child: _buildBalanceSection(context, provider),),
+                    _AnimatedEntrance(delayMs: 100, child: _buildDebitCards(context, provider),),
+                    _AnimatedEntrance(delayMs: 160, child: Text(StringConst.transactions, style: AppTextStyles.sectionTitle,),),
                     Expanded(child: _buildTransactionsList(provider),),
                   ],
                 ),
@@ -75,9 +80,12 @@ class HomeScreen extends StatelessWidget {
             decoration: BoxDecoration(border: Border(left: BorderSide(color: AppColors.borderColor, width: NumberConstant.borderWidth))),
             child: GestureDetector(
               onTap: ()=> context.push(NamedRoutes.statistics.routeName),
-              child: Padding(
-                padding: .symmetric(horizontal: NumberConstant.headerIconHorizontalPadding, vertical: NumberConstant.headerVerticalPadding),
-                child: SvgPicture.asset(AssetRes.icCard,),
+              child: _ScaleOnPress(
+                onTap: ()=> context.push(NamedRoutes.statistics.routeName),
+                child: Padding(
+                  padding: .symmetric(horizontal: NumberConstant.headerIconHorizontalPadding, vertical: NumberConstant.headerVerticalPadding),
+                  child: SvgPicture.asset(AssetRes.icCard,),
+                ),
               ),
             ),
           ),
@@ -94,11 +102,13 @@ class HomeScreen extends StatelessWidget {
                   Positioned(
                     top: 11,
                     right: 14,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(color: AppColors.badgeRed, shape: .circle,),
-                      child: Padding(
-                        padding: .all(NumberConstant.badgePadding),
-                        child: Text('${provider.unreadCount}', style: AppTextStyles.badgeCount,),
+                    child: _PulsingBadge(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(color: AppColors.badgeRed, shape: .circle,),
+                        child: Padding(
+                          padding: .all(NumberConstant.badgePadding),
+                          child: Text('${provider.unreadCount}', style: AppTextStyles.badgeCount,),
+                        ),
                       ),
                     ),
                   ),
@@ -136,7 +146,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildActionButton(String icon, {VoidCallback? onTap}) {
-    return GestureDetector(
+    return _ScaleOnPress(
       onTap: onTap,
       child: DecoratedBox(
         decoration: BoxDecoration(color: AppColors.actionGrey, shape: .circle,),
@@ -201,8 +211,8 @@ class HomeScreen extends StatelessWidget {
     return ListView.separated(
       padding: .only(bottom: NumberConstant.horizontalPadding),
       itemCount: provider.transactions.length,
-      separatorBuilder: (_, _)=> const SizedBox(height: NumberConstant.transactionRowGap),
-      itemBuilder: (_, index)=> _buildTransactionRow(provider.transactions[index]),
+      separatorBuilder: (_, _)=>  Divider(color: AppColors.borderColor.withValues(alpha: 0.3),),
+      itemBuilder: (_, index)=> _AnimatedEntrance(delayMs: 210 + (index * 45), child: _buildTransactionRow(provider.transactions[index]),),
     );
   }
 
@@ -256,5 +266,107 @@ class HomeScreen extends StatelessWidget {
         child: Text(transaction.avatarText, style: style,),
       ),
     );
+  }
+}
+
+class _AnimatedEntrance extends StatefulWidget {
+  const _AnimatedEntrance({required this.child, required this.delayMs});
+
+  final Widget child;
+  final int delayMs;
+
+  @override
+  State<_AnimatedEntrance> createState()=> _AnimatedEntranceState();
+}
+
+class _AnimatedEntranceState extends State<_AnimatedEntrance> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _opacity;
+  late final Animation<Offset> _offset;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
+    _opacity = CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic);
+    _offset = Tween(begin: const Offset(0, .06), end: Offset.zero).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
+    Future.delayed(Duration(milliseconds: widget.delayMs), () {
+      if (!mounted) return;
+      _controller.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(opacity: _opacity, child: SlideTransition(position: _offset, child: widget.child,),);
+  }
+}
+
+class _ScaleOnPress extends StatefulWidget {
+  const _ScaleOnPress({required this.child, this.onTap});
+
+  final Widget child;
+  final VoidCallback? onTap;
+
+  @override
+  State<_ScaleOnPress> createState()=> _ScaleOnPressState();
+}
+
+class _ScaleOnPressState extends State<_ScaleOnPress> {
+  var _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: widget.onTap,
+      onTapDown: (_)=> setState(()=> _pressed = true),
+      onTapUp: (_)=> setState(()=> _pressed = false),
+      onTapCancel: ()=> setState(()=> _pressed = false),
+      child: AnimatedScale(
+        scale: _pressed ? .94 : 1,
+        duration: const Duration(milliseconds: 120),
+        curve: Curves.easeOutCubic,
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+class _PulsingBadge extends StatefulWidget {
+  const _PulsingBadge({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_PulsingBadge> createState()=> _PulsingBadgeState();
+}
+
+class _PulsingBadgeState extends State<_PulsingBadge> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _scale;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 850));
+    _scale = Tween(begin: 1.0, end: 1.14).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    _controller.repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleTransition(scale: _scale, child: widget.child,);
   }
 }
