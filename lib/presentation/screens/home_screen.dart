@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     _AnimatedEntrance(delayMs: 40, child: _buildBalanceSection(context, provider),),
                     _AnimatedEntrance(delayMs: 100, child: _buildDebitCards(context, provider),),
-                    _AnimatedEntrance(delayMs: 160, child: Text(StringConst.transactions, style: AppTextStyles.sectionTitle,),),
+                    // _AnimatedEntrance(delayMs: 160, child: Text(StringConst.transactions, style: AppTextStyles.sectionTitle,),),
                     Expanded(child: _buildTransactionsList(provider),),
                   ],
                 ),
@@ -65,40 +65,45 @@ class _HomeScreenState extends State<HomeScreen> {
                 spacing: 11,
                 children: [
                   DecoratedBox(
-                    decoration: BoxDecoration(color: profile.avatarColor, shape: .circle,),
+                    //avatarColor
+                    decoration: BoxDecoration(color: Colors.transparent, shape: .circle,),
                     child: Padding(
                       padding: .all(NumberConstant.avatarPadding),
-                      child: Text(profile.initials, style: AppTextStyles.avatarInitials,),
+                      //profile.initials
+                      child: Text('', style: AppTextStyles.avatarInitials,),
                     ),
                   ),
-                  Text(profile.name, style: AppTextStyles.userName,),
+                  //profile.name
+                  Text('', style: AppTextStyles.userName,),
                 ],
               ),
             ),
           ),
-          DecoratedBox(
-            decoration: BoxDecoration(border: Border(left: BorderSide(color: AppColors.borderColor, width: NumberConstant.borderWidth))),
+          //DecoratedBox
+          Container(
+            // decoration: BoxDecoration(border: Border(left: BorderSide(color: AppColors.borderColor, width: NumberConstant.borderWidth))),
             child: GestureDetector(
               onTap: ()=> context.push(NamedRoutes.statistics.routeName),
               child: _ScaleOnPress(
                 onTap: ()=> context.push(NamedRoutes.statistics.routeName),
                 child: Padding(
                   padding: .symmetric(horizontal: NumberConstant.headerIconHorizontalPadding, vertical: NumberConstant.headerVerticalPadding),
-                  child: SvgPicture.asset(AssetRes.icCard,),
+                  // child: SvgPicture.asset(AssetRes.icCard,),
                 ),
               ),
             ),
           ),
-          DecoratedBox(
-            decoration: BoxDecoration(border: Border(left: BorderSide(color: AppColors.borderColor, width: NumberConstant.borderWidth))),
+          //DecoratedBox
+          Container(
+            // decoration: BoxDecoration(border: Border(left: BorderSide(color: AppColors.borderColor, width: NumberConstant.borderWidth))),
             child: Stack(
               clipBehavior: .none,
               children: [
                 Padding(
                   padding: .symmetric(horizontal: NumberConstant.headerIconHorizontalPadding, vertical: NumberConstant.headerVerticalPadding),
-                  child: SvgPicture.asset(AssetRes.icNotification,),
+                  // child: SvgPicture.asset(AssetRes.icNotification,),
                 ),
-                if (provider.unreadCount > 0)
+              /*  if (provider.unreadCount > 0)
                   Positioned(
                     top: 11,
                     right: 14,
@@ -111,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                     ),
-                  ),
+                  ),*/
               ],
             ),
           ),
@@ -129,16 +134,18 @@ class _HomeScreenState extends State<HomeScreen> {
             spacing: 1,
             crossAxisAlignment: .start,
             children: [
-              Text(StringConst.totalBalance, style: AppTextStyles.balanceLabel,),
-              Text(provider.userProfile.totalBalance, style: AppTextStyles.balanceAmount,),
+              //totalBalance
+              Text('', style: AppTextStyles.balanceLabel,),
+              //provider.userProfile.totalBalance
+              Text('', style: AppTextStyles.balanceAmount,),
             ],
           ),
         ),
         Row(
           spacing: NumberConstant.balanceActionsGap,
           children: [
-            _buildActionButton(AssetRes.icAdd),
-            _buildActionButton(AssetRes.icTransfer, onTap: ()=> context.push(NamedRoutes.sendMoney.routeName),),
+            // _buildActionButton(AssetRes.icAdd),
+            // _buildActionButton(AssetRes.icTransfer, onTap: ()=> context.push(NamedRoutes.sendMoney.routeName),),
           ],
         ),
       ],
@@ -178,18 +185,22 @@ class _HomeScreenState extends State<HomeScreen> {
       height: height,
       padding: .all(NumberConstant.debitCardPadding),
       decoration: BoxDecoration(
-        color: card.backgroundColor,
+        //card.backgroundColor
+        // color: card.backgroundColor,
         borderRadius: .circular(NumberConstant.debitCardRadius),
       ),
       child: Column(
         crossAxisAlignment: .start,
         children: [
-          Text(card.label, style: AppTextStyles.cardLabel,),
+          //card.label
+          Text('', style: AppTextStyles.cardLabel,),
           Text.rich(
             TextSpan(
               children: [
-                TextSpan(text: '\$', style: AppTextStyles.cardCurrency,),
-                TextSpan(text: card.balance, style: AppTextStyles.cardAmount,),
+                //\$
+                TextSpan(text: '', style: AppTextStyles.cardCurrency,),
+                //card.balance
+                TextSpan(text: '', style: AppTextStyles.cardAmount,),
               ],
             ),
           ),
@@ -198,8 +209,10 @@ class _HomeScreenState extends State<HomeScreen> {
             spacing: 4,
             crossAxisAlignment: .start,
             children: [
-              Text(card.holderName, style: AppTextStyles.cardLabel,),
-              Text(card.maskedNumber, style: AppTextStyles.cardLabel,),
+              //card.holderName
+              Text('', style: AppTextStyles.cardLabel,),
+              //card.maskedNumber
+              Text('', style: AppTextStyles.cardLabel,),
             ],
           ),
         ],
@@ -220,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Row(
       spacing: NumberConstant.transactionContentGap,
       children: [
-        _buildTransactionAvatar(transaction),
+        // _buildTransactionAvatar(transaction),
         Expanded(
           child: Column(
             crossAxisAlignment: .start,
@@ -228,19 +241,23 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 spacing: 4,
                 children: [
-                  Text(transaction.title, style: AppTextStyles.transactionTitle,),
+                  //transaction.title, transactionTitle,
+                  Text('', style: AppTextStyles.transactionTitle,),
                   Text(
-                    transaction.isIncome ? StringConst.incomingArrow : StringConst.outgoingArrow,
+                    '',
+                    // transaction.isIncome ? StringConst.incomingArrow : StringConst.outgoingArrow,
                     style: transaction.isIncome ? AppTextStyles.transactionArrowIn : AppTextStyles.transactionArrowOut,
                   ),
                 ],
               ),
-              Text(transaction.date, style: AppTextStyles.transactionDate,),
+              //transaction.date
+              Text('', style: AppTextStyles.transactionDate,),
             ],
           ),
         ),
         Text(
-          transaction.amount,
+          //transaction.amount
+          '',
           style: transaction.isIncome ? AppTextStyles.transactionAmountIncome : AppTextStyles.transactionAmount,
         ),
       ],

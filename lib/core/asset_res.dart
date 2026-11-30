@@ -1,5 +1,4 @@
 class AssetRes {
-  static const _imagesPath = 'assets/images/';
   static const _svgsPath = 'assets/svgs/';
 
   static const icCard = '${_svgsPath}ic_card.svg';
